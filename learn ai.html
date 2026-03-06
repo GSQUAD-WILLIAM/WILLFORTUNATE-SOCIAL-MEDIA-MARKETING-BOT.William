@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 🔥 CRITICAL for mobile: ensures proper scaling and disables zoom if needed, but we allow user-scalable for accessibility -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>micro · mobile · AI BLUE · no overflow</title>
+    <style>
+        /* RESET & GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #030614;
+            /* deep base */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            /* use safe padding on body for very small devices */
+            padding: 8px;
+            /* fallback */
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* ========== GLITTER BACKGROUND (same dense, but no extra width) ========== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(1px 1px at 2% 5%, rgba(180, 220, 255, 0.95) 1px, transparent 1px),
+                radial-gradient(1px 1px at 7% 13%, rgba(150, 200, 255, 0.9) 1px, transparent 1px),
+                radial-gradient(2px 2px at 11% 21%, rgba(255, 255, 255, 1) 1px, transparent 2px),
+                radial-gradient(1px 1px at 16% 29%, rgba(210, 230, 255, 1) 1px, transparent 1px),
+                radial-gradient(1px 1px at 22% 37%, #aaccff 1px, transparent 1px),
+                radial-gradient(2px 2px at 27% 45%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 33% 53%, #b5dcff 1px, transparent 1px),
+                radial-gradient(1px 1px at 38% 61%, #7aaaff 1px, transparent 1px),
+                radial-gradient(2px 2px at 44% 69%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 49% 77%, #cce4ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 55% 85%, #8fc5ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 60% 93%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 66% 8%, #b2d9ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 72% 17%, #e0f0ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 77% 26%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 83% 35%, #a0c8ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 88% 44%, #d4ecff 1px, transparent 1px),
+                radial-gradient(2px 2px at 94% 52%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 4% 62%, #c0dcff 1px, transparent 1px),
+                radial-gradient(1px 1px at 13% 71%, #7fb5ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 19% 80%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 26% 89%, #a2ceff 1px, transparent 1px),
+                radial-gradient(1px 1px at 35% 97%, #b8dbff 1px, transparent 1px),
+                radial-gradient(2px 2px at 42% 14%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 50% 23%, #cceaff 1px, transparent 1px),
+                radial-gradient(1px 1px at 57% 32%, #8bbcff 1px, transparent 1px),
+                radial-gradient(2px 2px at 64% 41%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 71% 50%, #b5dbff 1px, transparent 1px),
+                radial-gradient(1px 1px at 78% 59%, #e1f2ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 85% 68%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 91% 77%, #9ac6ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 97% 86%, #c2e2ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 3% 94%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 8% 19%, #c0dbff 1px, transparent 1px),
+                radial-gradient(1px 1px at 18% 33%, #87b9ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 29% 47%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 37% 58%, #b3d5ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 46% 72%, #d9f0ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 53% 84%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 61% 96%, #a3cbff 1px, transparent 1px),
+                radial-gradient(1px 1px at 70% 11%, #bbddff 1px, transparent 1px),
+                radial-gradient(2px 2px at 79% 25%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 87% 39%, #d2e9ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 95% 53%, #8bbbff 1px, transparent 1px),
+                radial-gradient(2px 2px at 6% 66%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 15% 80%, #c3e2ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 24% 93%, #a6d0ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 34% 10%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 43% 22%, #e4f2ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 52% 36%, #8fc0ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 60% 48%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 69% 60%, #b0d6ff 1px, transparent 1px),
+                radial-gradient(1px 1px at 77% 73%, #cbe8ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 86% 85%, #ffffff 1px, transparent 2px),
+                radial-gradient(1px 1px at 94% 97%, #9cc9ff 1px, transparent 1px);
+            background-size: 350% 350%;
+            background-repeat: repeat;
+            opacity: 0.95;
+            pointer-events: none;
+            z-index: 0;
+            animation: glitterGalaxy 24s infinite alternate ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 9% 44%, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
+                radial-gradient(3px 3px at 22% 76%, rgba(170, 220, 255, 0.8) 1px, transparent 3px),
+                radial-gradient(2px 2px at 35% 12%, rgba(255, 255, 255, 1) 1px, transparent 2px),
+                radial-gradient(3px 3px at 41% 58%, rgba(140, 200, 255, 0.9) 1px, transparent 3px),
+                radial-gradient(2px 2px at 56% 91%, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
+                radial-gradient(3px 3px at 63% 23%, rgba(210, 235, 255, 1) 1px, transparent 3px),
+                radial-gradient(2px 2px at 74% 69%, rgba(160, 215, 255, 0.8) 1px, transparent 2px),
+                radial-gradient(3px 3px at 82% 34%, rgba(255, 255, 255, 0.9) 1px, transparent 3px),
+                radial-gradient(2px 2px at 91% 79%, rgba(190, 230, 255, 1) 1px, transparent 2px),
+                radial-gradient(3px 3px at 5% 17%, rgba(100, 180, 255, 0.8) 1px, transparent 3px),
+                radial-gradient(2px 2px at 17% 64%, rgba(255, 255, 255, 1) 1px, transparent 2px),
+                radial-gradient(3px 3px at 28% 31%, rgba(220, 240, 255, 0.8) 1px, transparent 3px),
+                radial-gradient(2px 2px at 38% 88%, rgba(180, 220, 255, 0.9) 1px, transparent 2px),
+                radial-gradient(3px 3px at 48% 4%, rgba(255, 255, 255, 1) 1px, transparent 3px),
+                radial-gradient(2px 2px at 57% 51%, rgba(200, 235, 255, 0.8) 1px, transparent 2px),
+                radial-gradient(3px 3px at 68% 15%, rgba(120, 190, 255, 0.8) 1px, transparent 3px),
+                radial-gradient(2px 2px at 79% 71%, rgba(255, 255, 255, 1) 1px, transparent 2px),
+                radial-gradient(3px 3px at 88% 46%, rgba(170, 225, 255, 0.9) 1px, transparent 3px);
+            background-size: 280% 280%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 0;
+            animation: glitterDrift 20s infinite alternate-reverse;
+        }
+
+        @keyframes glitterGalaxy {
+            0% {
+                background-position: 0% 0%;
+                opacity: 0.9;
+            }
+
+            100% {
+                background-position: 60% 55%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes glitterDrift {
+            0% {
+                background-position: 90% 10%;
+                opacity: 0.7;
+            }
+
+            100% {
+                background-position: 70% 40%;
+                opacity: 0.8;
+            }
+        }
+
+        /* ===== MAIN CONTAINER – FULLY RESPONSIVE, FITS ANY MOBILE ===== */
+        .micro-premium {
+            width: 100%;
+            max-width: 360px;
+            /* perfect for all phones (iPhone SE to Pro Max) */
+            background: rgba(4, 12, 24, 0.8);
+            backdrop-filter: blur(18px) saturate(200%);
+            -webkit-backdrop-filter: blur(18px) saturate(200%);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 32px;
+            padding: 1.2rem 1rem;
+            /* comfortable touch spacing, fits content */
+            box-shadow: 0 30px 50px -20px black, 0 0 0 1px rgba(0, 255, 255, 0.1) inset, 0 0 30px -5px #00a6ff;
+            position: relative;
+            z-index: 20;
+            /* safe area insets for notched phones */
+            margin: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            /* ensure no overflow */
+            overflow: hidden;
+        }
+
+        /* digital scanline effect (kept inside) */
+        .micro-premium {
+            background-image: repeating-linear-gradient(0deg,
+                    rgba(0, 255, 255, 0.02) 0px,
+                    rgba(0, 20, 40, 0.1) 2px,
+                    transparent 3px,
+                    transparent 5px);
+        }
+
+        /* circuit corner accents - contained */
+        .micro-premium::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid rgba(0, 200, 255, 0.15);
+            border-radius: 32px;
+            pointer-events: none;
+            clip-path: polygon(0% 0%, 20% 0%, 0% 20%, 0% 0%, 100% 0%, 100% 20%, 80% 0%, 0% 0%, 0% 100%, 20% 100%, 0% 80%, 0% 100%, 100% 100%, 100% 80%, 80% 100%);
+        }
+
+        .micro-premium::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px dashed rgba(0, 255, 255, 0.1);
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        /* header */
+        .micro-header {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
+            /* allows text truncation if needed */
+        }
+
+        .header-left h3 {
+            font-size: 1.3rem;
+            /* adjusted for small screens */
+            font-weight: 600;
+            background: linear-gradient(135deg, #b0f0ff, #5db0ff, #3b76ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.1rem;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .header-left p {
+            color: #7fc3ff;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+
+        /* back & exit buttons – perfectly contained */
+        .back-exit-row {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.2rem;
+            flex-wrap: wrap;
+        }
+
+        .red-back-btn,
+        .exit-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            text-decoration: none;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            border: 1px solid #0af;
+        }
+
+        .red-back-btn {
+            background: rgba(0, 100, 255, 0.25);
+            color: #aaf0ff;
+            box-shadow: 0 0 8px #00ccff;
+        }
+
+        .red-back-btn:hover {
+            background: rgba(0, 180, 255, 0.45);
+            border-color: #6effff;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .exit-btn {
+            background: rgba(0, 60, 120, 0.3);
+            color: #a0dbff;
+        }
+
+        .exit-btn:hover {
+            background: rgba(0, 150, 255, 0.3);
+            border-color: #6effff;
+            color: #ffffff;
+        }
+
+        .back-label {
+            color: #7fc3ff;
+            font-size: 0.7rem;
+        }
+
+        .header-line {
+            height: 2px;
+            width: 30px;
+            background: linear-gradient(90deg, #2aa0ff, transparent);
+            margin-top: 0.3rem;
+        }
+
+        /* pills & cards – 100% width, no overflow */
+        .category-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(0, 30, 60, 0.5);
+            border: 1px solid #0af3;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem 0.2rem 0.6rem;
+            margin: 0.8rem 0 0.5rem 0;
+            backdrop-filter: blur(5px);
+            max-width: 100%;
+        }
+
+        .category-pill span {
+            color: #b5e4ff;
+            font-size: 0.65rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2aa0ff;
+            box-shadow: 0 0 12px #3fb6ff;
+            flex-shrink: 0;
+        }
+
+        /* micro grid – no overflow, cards fit */
+        .micro-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .micro-card {
+            background: rgba(2, 18, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid #0af2;
+            border-radius: 22px;
+            padding: 0.75rem 0.9rem;
+            /* snug but safe */
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px -5px #00ccff55, 0 8px 16px -12px black;
+            width: 100%;
+            min-width: 0;
+            /* flex child can shrink */
+        }
+
+        .micro-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        .micro-card:hover {
+            background: rgba(8, 30, 55, 0.9);
+            border-color: #0af;
+        }
+
+        .micro-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: linear-gradient(180deg, #1eb0ff, #8a9dff);
+            border-radius: 0 3px 3px 0;
+            opacity: 0.8;
+        }
+
+        .micro-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 14px;
+            background: rgba(0, 50, 100, 0.5);
+            border: 1px solid #3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 12px #00b3ff;
+            color: #cef0ff;
+        }
+
+        .micro-content {
+            flex: 1;
+            min-width: 0;
+            /* critical for text truncation */
+        }
+
+        .micro-title {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.1rem;
+        }
+
+        .micro-name {
+            color: #e2f0ff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            word-break: break-word;
+            text-shadow: 0 0 5px #00ccff;
+        }
+
+        .micro-tag {
+            background: rgba(0, 150, 255, 0.15);
+            border: 1px solid #0af4;
+            color: #b3ecff;
+            font-size: 0.55rem;
+            font-weight: 500;
+            padding: 0.15rem 0.6rem;
+            border-radius: 40px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            flex-shrink: 0;
+        }
+
+        .micro-tag.purple {
+            background: rgba(120, 80, 255, 0.2);
+            border-color: #a6bfff;
+            color: #d6e6ff;
+        }
+
+        .micro-desc {
+            color: #9dc6ff;
+            font-size: 0.65rem;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .micro-btn {
+            background: rgba(0, 80, 140, 0.3);
+            border: 1px solid #1eb0ff;
+            color: #b6e6ff;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            backdrop-filter: blur(8px);
+            min-width: 58px;
+            /* stable even on narrow screens */
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .micro-btn:hover {
+            background: rgba(0, 160, 255, 0.4);
+            border-color: #8cf;
+            color: white;
+        }
+
+        /* special card */
+        .micro-card.clickup-special {
+            background: linear-gradient(145deg, rgba(0, 40, 70, 0.8), rgba(2, 18, 40, 0.9));
+            border-left: 3px solid #3bb3ff;
+        }
+
+        .micro-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #0af, transparent);
+            margin: 1rem 0 0.8rem 0;
+            width: 100%;
+        }
+
+        .micro-note {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            padding: 0.6rem 0.8rem;
+            background: rgba(0, 10, 25, 0.6);
+            border-radius: 18px;
+            border: 1px solid #0af4;
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .micro-note span {
+            color: #aacdff;
+            font-size: 0.65rem;
+            word-break: break-word;
+        }
+
+        .micro-note .glow {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2aa0ff;
+            box-shadow: 0 0 15px #00d0ff;
+            flex-shrink: 0;
+        }
+
+        .micro-footer {
+            margin-top: 0.8rem;
+            text-align: center;
+            color: #6f9fff;
+            font-size: 0.55rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        /* small screen fine-tuning */
+        @media (max-width: 340px) {
+            .micro-premium {
+                padding: 1rem 0.8rem;
+            }
+
+            .micro-card {
+                padding: 0.6rem 0.7rem;
+                gap: 0.4rem;
+            }
+
+            .micro-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+
+            .micro-name {
+                font-size: 0.8rem;
+            }
+
+            .micro-tag {
+                font-size: 0.5rem;
+                padding: 0.1rem 0.4rem;
+            }
+
+            .micro-btn {
+                padding: 0.2rem 0.6rem;
+                font-size: 0.6rem;
+                min-width: 52px;
+            }
+
+            .header-left h3 {
+                font-size: 1.2rem;
+            }
+
+            .red-back-btn,
+            .exit-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ensure no overflow on any mobile */
+        html,
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="micro-premium">
+        <div class="micro-header">
+            <div class="header-left">
+                <!-- back + label in one row -->
+                <div class="back-exit-row">
+                    <a href="#" id="redBackBtn" class="red-back-btn" title="go back">←</a>
+                    <span class="back-label">back</span>
+                </div>
+                <h3>AI BLUE • mobile</h3>
+                <p>
+                    <span>9 neuro tools</span>
+                    <span style="color: #1eb0ff;">✦</span>
+                    <span>deep core</span>
+                </p>
+                <div class="header-line"></div>
+            </div>
+            <a href="#" class="exit-btn" id="exitButton" title="Exit">✕</a>
+        </div>
+
+        <div class="category-pill">
+            <div class="pill-dot"></div>
+            <span>AI matrix</span>
+        </div>
+
+        <div class="micro-grid">
+            <div class="micro-card">
+                <div class="micro-icon">🔍</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">iAsk AI</span><span
+                            class="micro-tag">citations</span></div>
+                    <div class="micro-desc">general knowledge with sources</div>
+                </div><a href="https://iask.ai" target="_blank" rel="noopener noreferrer" class="micro-btn">open →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">🌐</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">GPTGO</span><span class="micro-tag">+google</span>
+                    </div>
+                    <div class="micro-desc">ChatGPT + search combined</div>
+                </div><a href="https://gptgo.ai" target="_blank" rel="noopener noreferrer" class="micro-btn">open →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">📚</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">Homeworkify</span><span
+                            class="micro-tag">solutions</span></div>
+                    <div class="micro-desc">step-by-step homework help</div>
+                </div><a href="https://homeworkify.st" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">❓</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">Question AI</span><span
+                            class="micro-tag">multi</span></div>
+                    <div class="micro-desc">math, science, history</div>
+                </div><a href="https://question.ai" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">🧮</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">Mathos</span><span class="micro-tag">steps</span>
+                    </div>
+                    <div class="micro-desc">math solver w/ explanations</div>
+                </div><a href="https://www.mathos.ai" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">⚡</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">AI Blaze</span><span
+                            class="micro-tag">assistant</span></div>
+                    <div class="micro-desc">personal AI study guide</div>
+                </div><a href="https://aiblaze.ai" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+            <div class="micro-card clickup-special">
+                <div class="micro-icon">🧠</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">ClickUp AI</span><span
+                            class="micro-tag purple">brain</span></div>
+                    <div class="micro-desc">AI knowledge manager · 100+ templates</div>
+                </div><a href="https://clickup.com/ai" target="_blank" rel="noopener noreferrer"
+                    class="micro-btn purple">open →</a>
+            </div>
+        </div>
+
+        <div class="micro-divider"></div>
+
+        <div class="category-pill" style="margin-top: 0;">
+            <div class="pill-dot" style="background: #5f9fff;"></div>
+            <span>neural community</span>
+        </div>
+
+        <div class="micro-grid">
+            <div class="micro-card">
+                <div class="micro-icon">👥</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">Quora</span><span class="micro-tag">experts</span>
+                    </div>
+                    <div class="micro-desc">real people, real discussions</div>
+                </div><a href="https://www.quora.com" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+            <div class="micro-card">
+                <div class="micro-icon">🤝</div>
+                <div class="micro-content">
+                    <div class="micro-title"><span class="micro-name">Askhop</span><span class="micro-tag">advice</span>
+                    </div>
+                    <div class="micro-desc">real-world experience</div>
+                </div><a href="https://askhop.com" target="_blank" rel="noopener noreferrer" class="micro-btn">open
+                    →</a>
+            </div>
+        </div>
+
+        <div class="micro-note">
+            <div class="glow"></div>
+            <span>9 free tools · click any card · all open in new tab</span>
+            <span style="margin-left: auto; opacity: 0.7;">↗</span>
+        </div>
+
+        <div class="micro-footer">
+            <span>instant answers</span><span>✦</span><span>human insights</span><span>✦</span><span>100% free</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // offline warning & card simulation
+            const buttons = document.querySelectorAll('.micro-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener('click', function (e) {
+                    if (!navigator.onLine) {
+                        e.preventDefault();
+                        alert('⚠️ You are offline. Please connect to the internet.');
+                    }
+                });
+            }
+
+            const cards = document.querySelectorAll('.micro-card');
+            for (let i = 0; i < cards.length; i++) {
+                cards[i].addEventListener('click', function (e) {
+                    if (e.target.closest('.exit-btn') || e.target.closest('#redBackBtn')) return;
+                    if (!e.target.classList.contains('micro-btn') && !e.target.closest('.micro-btn')) {
+                        const btn = this.querySelector('.micro-btn');
+                        if (btn && navigator.onLine) {
+                            e.preventDefault();
+                            window.open(btn.href, '_blank', 'noopener,noreferrer');
+                        } else if (!navigator.onLine) {
+                            alert('⚠️ You are offline.');
+                        }
+                    }
+                });
+            }
+
+            // online/offline note updates
+            function updateNote() {
+                const noteSpan = document.querySelector('.micro-note span:first-child');
+                if (noteSpan) {
+                    if (!navigator.onLine) {
+                        noteSpan.innerHTML = '⚠️ You are offline · connect to explore';
+                    } else {
+                        noteSpan.innerHTML = '9 free tools · click any card · all open in new tab';
+                    }
+                }
+            }
+            window.addEventListener('load', updateNote);
+            window.addEventListener('online', updateNote);
+            window.addEventListener('offline', updateNote);
+
+            // red back button
+            const redBack = document.getElementById('redBackBtn');
+            if (redBack) {
+                redBack.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (document.referrer && document.referrer !== '') {
+                        history.back();
+                    } else {
+                        window.location.href = 'about:blank';
+                    }
+                });
+            }
+
+            // exit button (aggressive close)
+            const exitBtn = document.getElementById('exitButton');
+            if (exitBtn) {
+                exitBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    try { window.close(); } catch (err) { }
+                    try { const blank = window.open('about:blank', '_self'); if (blank) blank.close(); } catch (err) { }
+                    try { window.location.href = 'about:blank'; } catch (err) { }
+                    setTimeout(() => {
+                        if (!window.closed) {
+                            document.body.innerHTML = '<div style="color:white;background:#030614;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">Browser prevented auto-close. Please close this tab manually. ✕</div>';
+                        }
+                    }, 300);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

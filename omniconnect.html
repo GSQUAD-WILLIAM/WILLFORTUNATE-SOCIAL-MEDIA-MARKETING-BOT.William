@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WILLFORT PEER TO PEER COMMERCE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2D7FF9;
+            --primary-dark: #1A5FCC;
+            --accent: #4DABFF;
+            --fire-glow: #6BB5FF;
+            --spark: #1A73E8;
+            --electric-blue: #00C6FF;
+            --cyber-blue: #0072FF;
+            --dark: #0A0A0F;
+            --light: #F8FAFC;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(45, 127, 249, 0.3);
+            --radius: 24px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            min-height: 500px;
+            border: 2px solid rgba(45, 127, 249, 0.5);
+            border-radius: 20px;
+            overflow: visible;
+            background: rgba(10, 10, 20, 0.8);
+            box-shadow:
+                0 0 40px rgba(45, 127, 249, 0.3),
+                inset 0 0 30px rgba(45, 127, 249, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0 25px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(15, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(45, 127, 249, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .back-button.visible {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateX(0);
+        }
+
+        .back-button i {
+            font-size: 18px;
+            color: var(--electric-blue);
+            transition: var(--transition);
+        }
+
+        .back-tooltip {
+            position: absolute;
+            top: 50%;
+            right: 50px;
+            transform: translateY(-50%);
+            background: rgba(15, 15, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(45, 127, 249, 0.3);
+            color: var(--electric-blue);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+
+        .back-button:hover .back-tooltip {
+            opacity: 1;
+            transform: translateY(-50%) translateX(-5px);
+        }
+
+        .pure-orbital {
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            position: relative;
+            filter: drop-shadow(0 0 40px rgba(45, 127, 249, 0.3));
+            margin: 40px auto 30px;
+        }
+
+        .core-fire {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            z-index: 20;
+        }
+
+        .core-orb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0A0A0F, #151525);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow:
+                0 0 80px rgba(45, 127, 249, 0.6),
+                inset 0 2px 20px rgba(255, 255, 255, 0.05);
+            z-index: 15;
+            animation: electric-pulse 2s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .core-border {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                    var(--electric-blue),
+                    var(--cyber-blue),
+                    var(--accent),
+                    var(--primary),
+                    var(--electric-blue));
+            z-index: 10;
+            animation: ultra-rotate 1.2s linear infinite;
+            filter: blur(8px) brightness(1.2);
+            opacity: 0.9;
+        }
+
+        .core-border::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            background: radial-gradient(circle at center, #0F0F1A 0%, #050510 100%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .core-icon {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            z-index: 20;
+            position: relative;
+            background: linear-gradient(135deg, #FFFFFF 0%, #A0C8FF 50%, #4DABFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(77, 171, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .core-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(77, 171, 255, 0.3);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        .core-orb:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 0 120px rgba(45, 127, 249, 0.9);
+        }
+
+        .fire-flames {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            z-index: 5;
+        }
+
+        .flame {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(to top, transparent, var(--electric-blue), var(--cyber-blue));
+            border-radius: 50% 50% 20% 20%;
+            filter: blur(5px);
+            opacity: 0.7;
+            animation: electric-flicker 0.3s ease-in-out infinite alternate;
+        }
+
+        .flame:nth-child(1) {
+            top: -25px;
+            left: 50px;
+            animation-delay: 0s;
+        }
+
+        .flame:nth-child(2) {
+            top: 10px;
+            right: -15px;
+            animation-delay: 0.1s;
+        }
+
+        .flame:nth-child(3) {
+            bottom: -15px;
+            left: 50px;
+            animation-delay: 0.2s;
+        }
+
+        .flame:nth-child(4) {
+            top: 10px;
+            left: -15px;
+            animation-delay: 0.3s;
+        }
+
+        .orbital-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 3px solid rgba(45, 127, 249, 0.2);
+            animation: rotate-ring 40s linear infinite;
+            z-index: 2;
+            background: linear-gradient(90deg, rgba(45, 127, 249, 0.1) 0%, rgba(77, 171, 255, 0.2) 50%, rgba(45, 127, 249, 0.1) 100%);
+            box-shadow: 0 0 30px rgba(45, 127, 249, 0.3);
+        }
+
+        .orbital-ring::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--electric-blue);
+            animation: orb-glow 2s ease-in-out infinite alternate;
+            z-index: 3;
+        }
+
+        .img-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 2px solid var(--electric-blue);
+            transition: var(--transition);
+            z-index: 6;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+            background: rgba(10, 15, 30, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease-in-out;
+            filter: brightness(0.9) contrast(1.1);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .img-box .current-img {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .img-box .next-img {
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .nav-orb {
+            position: absolute;
+            width: 80px;
+            height: 90px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(15, 15, 26, 0.85), rgba(10, 10, 20, 0.85));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(45, 127, 249, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            text-decoration: none;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        .nav-orb::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(45, 127, 249, 0.08) 0%, rgba(29, 93, 204, 0.05) 50%, rgba(45, 127, 249, 0.12) 100%);
+            border-radius: 16px;
+            opacity: 0.6;
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .orb-border {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 18px;
+            z-index: 4;
+            opacity: 0;
+            transition: var(--transition);
+            filter: blur(1px);
+        }
+
+        .nav-orb::after {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            right: 1px;
+            bottom: 1px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(20, 25, 45, 0.7) 0%, rgba(10, 15, 30, 0.8) 100%);
+            z-index: 5;
+        }
+
+        .nav-orb:hover {
+            transform: scale(1.15) translateY(-5px);
+            border-color: rgba(45, 127, 249, 0.4);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-orb.active {
+            background: linear-gradient(145deg, rgba(20, 25, 45, 0.9), rgba(10, 15, 30, 0.9));
+            border-color: rgba(45, 127, 249, 0.5);
+            transform: scale(1.1);
+        }
+
+        .nav-orb-label {
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.8px;
+            padding: 4px 0 0;
+            color: var(--light);
+            z-index: 6;
+            position: relative;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #E0F0FF, #A0C8FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 2px;
+        }
+
+        #nav-music {
+            top: 10%;
+            left: 40%;
+        }
+
+        #nav-team {
+            top: 40%;
+            left: 70%;
+        }
+
+        #nav-calendar {
+            top: 70%;
+            left: 40%;
+        }
+
+        #nav-info {
+            top: 40%;
+            left: 10%;
+        }
+
+        .connection-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, rgba(45, 127, 249, 0.8) 20%, rgba(77, 171, 255, 0.9) 50%, rgba(45, 127, 249, 0.8) 80%, transparent 100%);
+            z-index: 1;
+            transform-origin: left center;
+            pointer-events: none;
+            filter: blur(1px);
+            box-shadow: 0 0 15px rgba(77, 171, 255, 0.5);
+            border-radius: 2px;
+        }
+
+        .active-label {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .active-label.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .label-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--electric-blue);
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(0, 198, 255, 0.7);
+            letter-spacing: 1.5px;
+            background: linear-gradient(to right, #FFFFFF, #A0C8FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .label-desc {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 15, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(45, 127, 249, 0.3);
+            padding: 6px 12px;
+            border-radius: 16px;
+        }
+
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            animation: electric-pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--electric-blue);
+        }
+
+        .status-text {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: var(--electric-blue);
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .spark {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: spark-fly 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 127, 249, 0.4) 0%, transparent 70%);
+            transform: scale(0);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes orb-glow {
+            0% {
+                box-shadow: 0 0 20px var(--electric-blue);
+            }
+
+            100% {
+                box-shadow: 0 0 30px var(--electric-blue);
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+
+            100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+        }
+
+        @keyframes ultra-rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes electric-pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes rotate-ring {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes electric-flicker {
+            from {
+                transform: scaleY(0.8) translateY(5px);
+                opacity: 0.6;
+            }
+
+            to {
+                transform: scaleY(1.2) translateY(-5px);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes spark-fly {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+
+            20% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx2), var(--ty2)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 350px;
+                min-height: 450px;
+                padding: 12px 0 20px;
+            }
+
+            .pure-orbital {
+                max-width: 300px;
+                height: 300px;
+                margin: 30px auto 25px;
+            }
+
+            .orbital-ring {
+                width: 280px;
+                height: 280px;
+            }
+
+            .nav-orb {
+                width: 65px;
+                height: 75px;
+                border-radius: 14px;
+            }
+
+            .img-box {
+                width: 35px;
+                height: 35px;
+            }
+
+            #nav-music {
+                top: 8%;
+                left: 40%;
+            }
+
+            #nav-team {
+                top: 40%;
+                left: 72%;
+            }
+
+            #nav-calendar {
+                top: 72%;
+                left: 40%;
+            }
+
+            #nav-info {
+                top: 40%;
+                left: 8%;
+            }
+
+            .core-orb {
+                width: 65px;
+                height: 65px;
+            }
+
+            .core-border {
+                width: 95px;
+                height: 95px;
+            }
+
+            .fire-flames {
+                width: 100px;
+                height: 100px;
+            }
+
+            .core-icon {
+                font-size: 26px;
+            }
+
+            .nav-orb-label {
+                font-size: 8px;
+                letter-spacing: 0.7px;
+            }
+
+            .back-button {
+                top: 12px;
+                right: 12px;
+                width: 35px;
+                height: 35px;
+            }
+
+            .back-button i {
+                font-size: 14px;
+            }
+
+            .active-label {
+                bottom: -50px;
+            }
+
+            .label-title {
+                font-size: 16px;
+            }
+
+            .label-desc {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                max-width: 320px;
+                min-height: 420px;
+            }
+
+            .pure-orbital {
+                max-width: 280px;
+                height: 280px;
+            }
+
+            .orbital-ring {
+                width: 250px;
+                height: 250px;
+            }
+
+            .nav-orb {
+                width: 60px;
+                height: 70px;
+            }
+
+            #nav-music {
+                top: 5%;
+                left: 40%;
+            }
+
+            #nav-team {
+                top: 40%;
+                left: 75%;
+            }
+
+            #nav-calendar {
+                top: 75%;
+                left: 40%;
+            }
+
+            #nav-info {
+                top: 40%;
+                left: 5%;
+            }
+
+            .nav-orb-label {
+                font-size: 7px;
+                letter-spacing: 0.6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="back-button visible" id="universal-back-btn">
+            <i class="fas fa-power-off"></i>
+            <div class="back-tooltip" id="back-tooltip">Exit Browser</div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-indicator">
+                <div class="status-pulse"></div>
+                <span class="status-text">WILLFORT P2P ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="pure-orbital" id="orbital-container">
+            <div class="fire-flames">
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+            </div>
+
+            <div class="orbital-ring"></div>
+
+            <div class="core-fire">
+                <div class="core-border"></div>
+                <div class="core-orb" id="core-orb">
+                    <div class="core-icon">WF</div>
+                </div>
+            </div>
+
+            <a class="nav-orb" id="nav-music" href="willfort player.html" data-title="BOT MUSIC"
+                data-desc="Music Player & Streaming Service">
+                <div class="orb-border"></div>
+                <div class="img-box" id="music-img-box">
+                    <img class="current-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Music Bot">
+                    <img class="next-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Music Bot">
+                </div>
+                <div class="nav-orb-label">BOT MUSIC</div>
+            </a>
+
+            <a class="nav-orb" id="nav-team" href="team.html" data-title="TEAM BOT"
+                data-desc="Team Collaboration & Communication">
+                <div class="orb-border"></div>
+                <div class="img-box" id="team-img-box">
+                    <img class="current-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Team Bot">
+                    <img class="next-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Team Bot">
+                </div>
+                <div class="nav-orb-label">TEAM BOT</div>
+            </a>
+
+            <a class="nav-orb" id="nav-calendar" href="marketing.html" data-title="WILLFORT APP"
+                data-desc="Calendar Management & Scheduling">
+                <div class="orb-border"></div>
+                <div class="img-box" id="calendar-img-box">
+                    <img class="current-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Calendar Bot">
+                    <img class="next-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="Calendar Bot">
+                </div>
+                <div class="nav-orb-label">START MARKETING</div>
+            </a>
+
+            <a class="nav-orb" id="nav-info" href="profile.html" data-title="MY INFO"
+                data-desc="Personal Information & Profile">
+                <div class="orb-border"></div>
+                <div class="img-box" id="info-img-box">
+                    <img class="current-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="My Info">
+                    <img class="next-img"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232D7FF9' opacity='0.3'/%3E%3Cpath d='M35,40 L45,50 L35,60 M65,40 L55,50 L65,60' stroke='%232D7FF9' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+                        alt="My Info">
+                </div>
+                <div class="nav-orb-label">MY INFO</div>
+            </a>
+
+            <div class="active-label" id="active-label">
+                <div class="label-title" id="label-title">WILLFORT COMMERCE</div>
+                <div class="label-desc" id="label-desc">AI-Powered Bot Services</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const IMAGE_ROTATION_INTERVAL = 8000;
+            const IMAGE_CACHE_SIZE = 30;
+
+            let imageRotationInterval = null;
+            let usedImages = new Set();
+            let availableImages = [];
+            let isRotating = false;
+
+            const imageCategories = {
+                'music': ['music', 'audio', 'headphones', 'concert', 'studio', 'instrument', 'dj', 'sound'],
+                'team': ['teamwork', 'collaboration', 'meeting', 'office', 'business', 'group', 'people', 'work'],
+                'calendar': ['calendar', 'schedule', 'time', 'planning', 'date', 'events', 'appointment', 'organization'],
+                'info': ['profile', 'person', 'user', 'account', 'identity', 'personal', 'data', 'information']
+            };
+
+            const imageApiUrls = [
+                'https://source.unsplash.com/featured/400x400/?',
+                'https://images.unsplash.com/photo-',
+                'https://picsum.photos/400/400?random='
+            ];
+
+            const fallbackSvg = {
+                'music': 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%232D7FF9\' opacity=\'0.3\'/%3E%3Cpath d=\'M35,40 L45,50 L35,60 M65,40 L55,50 L65,60\' stroke=\'%232D7FF9\' stroke-width=\'6\' fill=\'none\'/%3E%3C/svg%3E',
+                'team': 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%232D7FF9\' opacity=\'0.3\'/%3E%3Cpath d=\'M35,40 L45,50 L35,60 M65,40 L55,50 L65,60\' stroke=\'%232D7FF9\' stroke-width=\'6\' fill=\'none\'/%3E%3C/svg%3E',
+                'calendar': 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%232D7FF9\' opacity=\'0.3\'/%3E%3Cpath d=\'M35,40 L45,50 L35,60 M65,40 L55,50 L65,60\' stroke=\'%232D7FF9\' stroke-width=\'6\' fill=\'none\'/%3E%3C/svg%3E',
+                'info': 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%232D7FF9\' opacity=\'0.3\'/%3E%3Cpath d=\'M35,40 L45,50 L35,60 M65,40 L55,50 L65,60\' stroke=\'%232D7FF9\' stroke-width=\'6\' fill=\'none\'/%3E%3C/svg%3E'
+            };
+
+            function exitBrowser() {
+                try {
+                    if (imageRotationInterval) {
+                        clearInterval(imageRotationInterval);
+                        imageRotationInterval = null;
+                    }
+
+                    const backBtn = document.getElementById('universal-back-btn');
+                    if (backBtn) {
+                        backBtn.style.pointerEvents = 'none';
+                    }
+
+                    if (typeof window.close === 'function') {
+                        window.close();
+                    }
+
+                    window.location.href = 'about:blank';
+                } catch (e) {
+                    window.location.href = 'about:blank';
+                }
+            }
+
+            function initBackButton() {
+                const backBtn = document.getElementById('universal-back-btn');
+                if (!backBtn) return;
+
+                const backTooltip = document.getElementById('back-tooltip');
+                backBtn.classList.add('visible');
+                if (backTooltip) backTooltip.textContent = 'Exit Browser';
+
+                backBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    exitBrowser();
+                    return false;
+                });
+
+                backBtn.addEventListener('touchstart', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    exitBrowser();
+                    return false;
+                });
+            }
+
+            function preloadImagesForType(type) {
+                const categories = imageCategories[type] || ['business'];
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const imageUrl = getImageUrl(randomCategory);
+
+                const img = new Image();
+                img.src = imageUrl;
+                return { url: imageUrl, img: img };
+            }
+
+            function setImageWithFallback(imgElement, type) {
+                if (!imgElement) return;
+
+                const preload = preloadImagesForType(type);
+
+                preload.img.onload = function () {
+                    imgElement.src = preload.url;
+                    imgElement.style.opacity = '1';
+                    usedImages.add(preload.url);
+                };
+
+                preload.img.onerror = function () {
+                    imgElement.src = fallbackSvg[type];
+                    imgElement.style.opacity = '1';
+                };
+            }
+
+            function initDynamicImages() {
+                const types = ['music', 'team', 'calendar', 'info'];
+
+                types.forEach(function (type) {
+                    const imgBox = document.getElementById(type + '-img-box');
+                    if (!imgBox) return;
+
+                    const currentImg = imgBox.querySelector('.current-img');
+                    const nextImg = imgBox.querySelector('.next-img');
+
+                    if (currentImg) {
+                        setImageWithFallback(currentImg, type);
+                    }
+
+                    if (nextImg) {
+                        setImageWithFallback(nextImg, type);
+                        nextImg.style.opacity = '0';
+                    }
+                });
+
+                startContinuousRotation();
+            }
+
+            function startContinuousRotation() {
+                if (imageRotationInterval) clearInterval(imageRotationInterval);
+
+                imageRotationInterval = setInterval(function () {
+                    if (isRotating) return;
+                    isRotating = true;
+
+                    const types = ['music', 'team', 'calendar', 'info'];
+
+                    types.forEach(function (type) {
+                        const imgBox = document.getElementById(type + '-img-box');
+                        if (!imgBox) return;
+
+                        const currentImg = imgBox.querySelector('.current-img');
+                        const nextImg = imgBox.querySelector('.next-img');
+                        if (!currentImg || !nextImg) return;
+
+                        const newPreload = preloadImagesForType(type);
+
+                        newPreload.img.onload = function () {
+                            if (nextImg) {
+                                currentImg.style.opacity = '0';
+                                nextImg.src = newPreload.url;
+                                nextImg.style.opacity = '1';
+
+                                const tempSrc = currentImg.src;
+                                currentImg.src = newPreload.url;
+                                nextImg.src = tempSrc;
+
+                                currentImg.style.opacity = '1';
+                                nextImg.style.opacity = '0';
+
+                                setImageWithFallback(nextImg, type);
+                                usedImages.add(newPreload.url);
+                            }
+                        };
+
+                        newPreload.img.onerror = function () {
+                            if (nextImg) {
+                                nextImg.src = fallbackSvg[type];
+                            }
+                        };
+                    });
+
+                    if (usedImages.size > IMAGE_CACHE_SIZE * 2) {
+                        const imageArray = Array.from(usedImages);
+                        if (imageArray.length > IMAGE_CACHE_SIZE) {
+                            imageArray.slice(0, imageArray.length - IMAGE_CACHE_SIZE).forEach(function (img) {
+                                usedImages.delete(img);
+                            });
+                        }
+                    }
+
+                    isRotating = false;
+                }, IMAGE_ROTATION_INTERVAL);
+            }
+
+            function getImageUrl(category) {
+                const randomApi = Math.floor(Math.random() * imageApiUrls.length);
+                var imageUrl;
+
+                if (randomApi === 0) {
+                    imageUrl = 'https://source.unsplash.com/featured/400x400/?' + category + '&t=' + Date.now();
+                } else if (randomApi === 1) {
+                    imageUrl = 'https://images.unsplash.com/photo-' + Math.random().toString(36).substr(2, 9) + '?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=400&q=80&crop=faces&dpr=1';
+                } else {
+                    imageUrl = 'https://picsum.photos/400/400?random=' + Math.random() + '&' + category;
+                }
+
+                return imageUrl + '&timestamp=' + Date.now();
+            }
+
+            function initOrbitalNav() {
+                const coreOrb = document.getElementById('core-orb');
+                const navOrbs = document.querySelectorAll('.nav-orb');
+                const activeLabel = document.getElementById('active-label');
+                const labelTitle = document.getElementById('label-title');
+                const labelDesc = document.getElementById('label-desc');
+
+                initBackButton();
+                initDynamicImages();
+                createFloatingParticles();
+
+                if (coreOrb) {
+                    coreOrb.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        createRippleEffect(e);
+                        navOrbs.forEach(function (orb) { orb.classList.remove('active'); });
+                        if (activeLabel) activeLabel.classList.remove('show');
+                        if (labelTitle) labelTitle.textContent = 'WILLFORT COMMERCE';
+                        if (labelDesc) labelDesc.textContent = 'AI-Powered Bot Services';
+                        createSparkBurst(coreOrb, 20);
+                    });
+                }
+
+                navOrbs.forEach(function (orb) {
+                    orb.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        createRippleEffect(e);
+                        navOrbs.forEach(function (o) { o.classList.remove('active'); });
+                        this.classList.add('active');
+                        if (labelTitle) labelTitle.textContent = this.dataset.title;
+                        if (labelDesc) labelDesc.textContent = this.dataset.desc;
+                        if (activeLabel) activeLabel.classList.add('show');
+                        createConnectionLines(this);
+                        createSparkBurst(this, 8);
+
+                        var href = this.getAttribute('href');
+                        if (href && href !== '#') {
+                            window.location.href = href;
+                        }
+                    });
+
+                    orb.addEventListener('mouseenter', function () {
+                        if (labelTitle) labelTitle.textContent = this.dataset.title;
+                        if (labelDesc) labelDesc.textContent = this.dataset.desc;
+                        if (activeLabel) activeLabel.classList.add('show');
+                        createSparkBurst(this, 3);
+                    });
+
+                    orb.addEventListener('mouseleave', function () {
+                        if (!this.classList.contains('active') && activeLabel) {
+                            activeLabel.classList.remove('show');
+                        }
+                    });
+                });
+
+                if (activeLabel) activeLabel.classList.add('show');
+                if (coreOrb) createSparkBurst(coreOrb, 15);
+            }
+
+            function createConnectionLines(activeOrb) {
+                document.querySelectorAll('.connection-line').forEach(function (line) { line.remove(); });
+
+                const coreOrb = document.getElementById('core-orb');
+                if (!coreOrb) return;
+
+                const container = document.getElementById('orbital-container');
+                if (!container) return;
+
+                const activeRect = activeOrb.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                const coreRect = coreOrb.getBoundingClientRect();
+
+                const activeCenterX = activeRect.left - containerRect.left + activeRect.width / 2;
+                const activeCenterY = activeRect.top - containerRect.top + activeRect.height / 2;
+                const coreCenterX = coreRect.left - containerRect.left + coreRect.width / 2;
+                const coreCenterY = coreRect.top - containerRect.top + coreRect.height / 2;
+
+                const dx = activeCenterX - coreCenterX;
+                const dy = activeCenterY - coreCenterY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+                const line = document.createElement('div');
+                line.className = 'connection-line';
+                line.style.width = distance + 'px';
+                line.style.left = coreCenterX + 'px';
+                line.style.top = coreCenterY + 'px';
+                line.style.transform = 'rotate(' + angle + 'deg)';
+                line.style.opacity = '1';
+
+                container.appendChild(line);
+
+                var pulse = 0;
+                function pulseLine() {
+                    pulse += 0.1;
+                    line.style.opacity = (0.7 + 0.3 * Math.sin(pulse)).toString();
+                    if (line.parentNode) requestAnimationFrame(pulseLine);
+                }
+                pulseLine();
+            }
+
+            function createSparkBurst(element, count) {
+                if (!element) return;
+                if (count === undefined) count = 5;
+
+                const rect = element.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                for (var i = 0; i < count; i++) {
+                    var spark = document.createElement('div');
+                    spark.className = 'spark';
+                    var angle = Math.random() * Math.PI * 2;
+                    var distance = Math.random() * 60 + 30;
+                    var tx = Math.cos(angle) * distance;
+                    var ty = Math.sin(angle) * distance;
+                    var tx2 = tx * 1.5;
+                    var ty2 = ty * 1.5;
+
+                    spark.style.setProperty('--tx', tx + 'px');
+                    spark.style.setProperty('--ty', ty + 'px');
+                    spark.style.setProperty('--tx2', tx2 + 'px');
+                    spark.style.setProperty('--ty2', ty2 + 'px');
+                    spark.style.left = centerX + 'px';
+                    spark.style.top = centerY + 'px';
+                    document.body.appendChild(spark);
+
+                    spark.addEventListener('animationend', function () {
+                        if (this.parentNode) this.parentNode.removeChild(this);
+                    });
+                }
+            }
+
+            function createFloatingParticles() {
+                const container = document.getElementById('orbital-container');
+                if (!container) return;
+
+                const rect = container.getBoundingClientRect();
+
+                for (var i = 0; i < 15; i++) createFloatingParticle(rect);
+                setInterval(function () { createFloatingParticle(rect); }, 1000);
+            }
+
+            function createFloatingParticle(containerRect) {
+                if (!containerRect) return;
+
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const x = containerRect.left + Math.random() * containerRect.width;
+                const y = containerRect.top + Math.random() * containerRect.height;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const size = 1 + Math.random() * 3;
+                const colors = ['#2D7FF9', '#4DABFF', '#00C6FF', '#1A73E8'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.background = color;
+                particle.style.boxShadow = '0 0 ' + (size * 3) + 'px ' + color;
+                document.body.appendChild(particle);
+
+                var progress = 0;
+                var speed = 0.005 + Math.random() * 0.005;
+                var floatX = (Math.random() - 0.5) * 40;
+                var floatY = (Math.random() - 0.5) * 40;
+
+                function float() {
+                    progress += speed;
+                    if (progress > 1) {
+                        if (particle.parentNode) particle.parentNode.removeChild(particle);
+                        return;
+                    }
+                    var currentX = x + floatX * Math.sin(progress * Math.PI * 2);
+                    var currentY = y + floatY * Math.cos(progress * Math.PI * 2);
+                    particle.style.left = currentX + 'px';
+                    particle.style.top = currentY + 'px';
+                    particle.style.opacity = Math.sin(progress * Math.PI).toString();
+                    requestAnimationFrame(float);
+                }
+                float();
+            }
+
+            function createRippleEffect(event) {
+                if (!event || !event.currentTarget) return;
+
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                const rect = event.currentTarget.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 2.5;
+                var clientX = event.clientX;
+                var clientY = event.clientY;
+
+                if (clientX === undefined && event.touches) {
+                    clientX = event.touches[0].clientX;
+                    clientY = event.touches[0].clientY;
+                }
+
+                if (clientX === undefined) return;
+
+                const x = clientX - rect.left - size / 2;
+                const y = clientY - rect.top - size / 2;
+
+                ripple.style.width = size + 'px';
+                ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+
+                event.currentTarget.appendChild(ripple);
+                ripple.style.transform = 'scale(1)';
+                ripple.style.opacity = '0';
+
+                ripple.addEventListener('transitionend', function () {
+                    if (this.parentNode) this.parentNode.removeChild(this);
+                });
+            }
+
+            function rotateOrbits() {
+                const navOrbs = document.querySelectorAll('.nav-orb');
+                if (navOrbs.length < 4) return;
+
+                const positions = [
+                    { top: '40%', left: '70%' },
+                    { top: '70%', left: '40%' },
+                    { top: '40%', left: '10%' },
+                    { top: '10%', left: '40%' }
+                ];
+                const lastPosition = positions.pop();
+                positions.unshift(lastPosition);
+
+                navOrbs.forEach(function (orb, index) {
+                    orb.style.transition = 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    orb.style.top = positions[index].top;
+                    orb.style.left = positions[index].left;
+                    orb.style.transform = 'scale(1.1) rotate(15deg)';
+
+                    setTimeout(function () {
+                        orb.style.transform = '';
+                        orb.style.transition = '';
+                    }, 400);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                initOrbitalNav();
+
+                setInterval(function () {
+                    if (!document.querySelector('.nav-orb.active')) {
+                        rotateOrbits();
+                        var coreOrb = document.getElementById('core-orb');
+                        if (coreOrb) createSparkBurst(coreOrb, 5);
+                    }
+                }, 15000);
+
+                setInterval(function () {
+                    var coreOrb = document.getElementById('core-orb');
+                    if (coreOrb) createSparkBurst(coreOrb, 2);
+                }, 4000);
+            });
+        })();
+    </script>
+</body>
+
+</html>

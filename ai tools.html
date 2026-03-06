@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>⚡ AI Mobile · edge · no crop</title>
+    <style>
+        /* ----- RESET — no overflow, no surprises ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #030b1a;
+            color: #f0f4ff;
+            padding: 6px;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .compact-container {
+            max-width: 100%;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* top bar – uses wrap */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 8px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        /* EXIT BUTTON - silent direct exit */
+        .exit-button {
+            background: rgba(180, 0, 0, 0.9);
+            border: 1px solid #ff5555;
+            border-radius: 40px;
+            padding: 8px 14px 8px 10px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #ffffff;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 12px #ff3300;
+            white-space: nowrap;
+            font-weight: 600;
+            min-height: 40px;
+            flex-shrink: 0;
+            border: none;
+            outline: 2px solid #ff8888;
+            outline-offset: 0;
+            transition: all 0.1s ease;
+            -webkit-touch-callout: none;
+            letter-spacing: 0.3px;
+        }
+
+        .exit-button:active {
+            background: #aa0000;
+            transform: scale(0.96);
+            outline-color: #ffffff;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .exit-button span {
+            font-size: 1.2rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .compact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            background: rgba(0, 15, 35, 0.9);
+            border-radius: 40px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #00b4ff;
+            box-shadow: 0 0 18px #0077ff;
+            flex: 1 1 auto;
+            min-width: 180px;
+            min-height: 40px;
+            gap: 6px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .logo h1 {
+            font-size: 0.85rem;
+            background: linear-gradient(135deg, #fff, #9dd8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .stats,
+        .speed-indicator {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.6rem;
+            background: rgba(0, 120, 255, 0.2);
+            padding: 4px 6px;
+            border-radius: 30px;
+            border: 1px solid #00ccff;
+            white-space: nowrap;
+        }
+
+        .speed-indicator {
+            background: rgba(0, 80, 200, 0.3);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background: #4df0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #00ffff;
+            animation: pulse-ai 1.2s infinite;
+        }
+
+        @keyframes pulse-ai {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* search section */
+        .search-section {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 14px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .compact-search {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .compact-search input {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(0, 10, 25, 0.9);
+            border: 1px solid #00b4ff;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.85rem;
+            box-shadow: 0 0 16px rgba(0, 150, 255, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-appearance: none;
+            min-height: 42px;
+        }
+
+        .compact-search input::placeholder {
+            color: rgba(100, 200, 255, 0.7);
+            font-size: 0.8rem;
+        }
+
+        .view-toggle {
+            background: rgba(0, 20, 40, 0.9);
+            border: 1px solid #00a6ff;
+            border-radius: 40px;
+            padding: 4px 6px;
+            display: flex;
+            gap: 3px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 12px #0077ff;
+            flex-shrink: 0;
+        }
+
+        .view-btn {
+            background: transparent;
+            border: none;
+            color: #8ab3ff;
+            padding: 6px 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            min-width: 32px;
+            text-align: center;
+        }
+
+        .view-btn.active {
+            background: #0077ff;
+            color: white;
+            box-shadow: 0 0 15px #00b4ff;
+        }
+
+        /* category tabs – horizontal scroll */
+        .category-tabs {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding: 5px 0 12px 0;
+            margin-bottom: 4px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            padding: 7px 14px;
+            background: rgba(0, 15, 30, 0.9);
+            border: 1px solid #0099ff;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+            color: #cce4ff;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 8px #0055bb;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-tab.active {
+            background: #0088ff;
+            color: #fff;
+            border-color: #aae0ff;
+            box-shadow: 0 0 20px #00a6ff;
+        }
+
+        /* featured row */
+        .featured-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 6px 0 14px 0;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+
+        .featured-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .featured-micro {
+            min-width: 76px;
+            max-width: 82px;
+            background: rgba(0, 30, 55, 0.8);
+            border: 1px solid #00a6ff;
+            border-radius: 22px;
+            padding: 8px 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 12px #004c99;
+            flex-shrink: 0;
+        }
+
+        .featured-micro .micro-icon {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+
+        .featured-micro .micro-name {
+            font-size: 0.5rem;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding: 0 2px;
+        }
+
+        .featured-micro .micro-badge {
+            font-size: 0.4rem;
+            padding: 2px 5px;
+            background: rgba(0, 100, 200, 0.4);
+            border-radius: 20px;
+            margin-top: 3px;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: 1px solid #00b4ff;
+        }
+
+        /* categories container */
+        #categoriesContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 70px;
+            width: 100%;
+        }
+
+        .category-section {
+            background: rgba(0, 12, 28, 0.8);
+            border-radius: 22px;
+            padding: 12px 10px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #00a6ff;
+            box-shadow: 0 0 24px #004c99;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 26px;
+            background: conic-gradient(from 0deg, #002266, #004488, #0066aa, #002266);
+            z-index: -1;
+            opacity: 0.2;
+            filter: blur(10px);
+            animation: rotateSlow 14s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            0% {
+                transform: rotate(0deg);
+                opacity: 0.15;
+            }
+
+            50% {
+                opacity: 0.25;
+            }
+
+            100% {
+                transform: rotate(360deg);
+                opacity: 0.15;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-icon {
+            font-size: 1.1rem;
+            background: rgba(0, 50, 100, 0.6);
+            padding: 5px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px #0099ff;
+            border: 1px solid #00b4ff;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #aad8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .section-count {
+            font-size: 0.55rem;
+            padding: 3px 8px;
+            background: rgba(0, 80, 150, 0.5);
+            border-radius: 40px;
+            border: 1px solid #00b4ff;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+            gap: 6px;
+            width: 100%;
+        }
+
+        .micro-card {
+            background: rgba(0, 20, 45, 0.9);
+            border: 1px solid #0088ff;
+            border-radius: 18px;
+            padding: 8px 2px 5px 2px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 12px #003377;
+            min-height: 78px;
+            transition: 0.1s;
+            width: 100%;
+        }
+
+        .micro-card:active {
+            background: rgba(0, 70, 130, 0.9);
+            border-color: #aae0ff;
+            transform: scale(0.98);
+        }
+
+        .micro-icon {
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+            filter: drop-shadow(0 0 6px #00b4ff);
+        }
+
+        .micro-name {
+            font-size: 0.5rem;
+            font-weight: 600;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #e0f0ff;
+            padding: 0 2px;
+            width: 100%;
+        }
+
+        .micro-badge {
+            font-size: 0.4rem;
+            padding: 2px 5px;
+            background: rgba(0, 100, 200, 0.4);
+            border-radius: 20px;
+            color: #b0f0ff;
+            margin-top: 3px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid #00b4ff;
+        }
+
+        /* quick menu */
+        .compact-quick {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .quick-toggle {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #0066cc, #0099ff);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #0088ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-toggle:active {
+            transform: scale(0.92);
+        }
+
+        .quick-menu {
+            position: absolute;
+            bottom: 58px;
+            right: 0;
+            width: 270px;
+            max-width: calc(100vw - 20px);
+            max-height: 65vh;
+            overflow-y: auto;
+            background: rgba(0, 10, 25, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid #00aaff;
+            border-radius: 22px;
+            padding: 12px;
+            display: none;
+            box-shadow: 0 20px 30px #000;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .quick-menu.show {
+            display: block;
+        }
+
+        .quick-category-title {
+            font-size: 0.7rem;
+            color: #9ad0ff;
+            margin-bottom: 6px;
+            font-weight: 700;
+            padding-left: 4px;
+        }
+
+        .quick-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .quick-item {
+            padding: 7px 5px;
+            background: rgba(0, 30, 55, 0.9);
+            border: 1px solid #0088ff;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.6rem;
+            min-height: 40px;
+        }
+
+        .quick-item:active {
+            background: #004488;
+        }
+
+        .quick-item span:first-child {
+            font-size: 1rem;
+        }
+
+        /* safety */
+        img,
+        svg,
+        video,
+        canvas,
+        audio,
+        iframe,
+        embed,
+        object {
+            max-width: 100%;
+        }
+
+        button,
+        .category-tab,
+        .micro-card,
+        .featured-micro,
+        .quick-item,
+        .exit-button {
+            touch-action: manipulation;
+        }
+
+        input,
+        button {
+            border-radius: 0;
+            -webkit-appearance: none;
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 4px;
+            }
+
+            .logo h1 {
+                font-size: 0.75rem;
+            }
+
+            .stats,
+            .speed-indicator {
+                font-size: 0.5rem;
+                padding: 3px 5px;
+            }
+
+            .mini-grid {
+                grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+            }
+
+            .exit-button {
+                padding: 6px 10px;
+                font-size: 0.7rem;
+            }
+
+            .compact-header {
+                padding: 5px 8px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            #categoriesContainer {
+                margin-bottom: 60px;
+            }
+
+            .quick-menu {
+                max-height: 55vh;
+            }
+        }
+
+        /* overflow control */
+        .compact-container,
+        .top-bar,
+        .search-section,
+        .category-tabs,
+        .featured-row,
+        #categoriesContainer,
+        .category-section,
+        .mini-grid {
+            overflow-x: visible;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="compact-container">
+        <!-- top bar with EXIT BROWSER button - NO MESSAGES -->
+        <div class="top-bar">
+            <!-- EXIT BUTTON - silent direct exit, no confirmations -->
+            <div class="exit-button" id="exitButton">
+                <span>✕</span> <span>EXIT</span>
+            </div>
+            <div class="compact-header">
+                <div class="logo">
+                    <span style="font-size: 1.2rem;">⚡</span>
+                    <h1>AI BLUE</h1>
+                </div>
+                <div style="display: flex; gap: 4px;">
+                    <div class="stats"><span>56</span><span>⚡</span></div>
+                    <div class="speed-indicator"><span class="pulse-dot"></span><span>0ms</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="compact-search">
+                <input type="text" id="searchInput" placeholder="🔍 Search AI tools..." onkeyup="searchTools()">
+            </div>
+            <div class="view-toggle">
+                <span class="view-btn active">⚡</span>
+                <span class="view-btn">⊞</span>
+            </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="featured-row" id="featuredRow"></div>
+        <div id="categoriesContainer"></div>
+
+        <div class="compact-quick">
+            <button class="quick-toggle" onclick="toggleQuickMenu()">⚡</button>
+            <div class="quick-menu" id="quickMenu">
+                <div style="padding-bottom: 6px; border-bottom: 1px solid #00aaff; margin-bottom: 8px;">
+                    <h3 style="font-size: 0.75rem; color: #b0f0ff;">⚡ BLUE AI PICK</h3>
+                </div>
+                <div id="quickMenuContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- SILENT EXIT FUNCTION - NO MESSAGES, NO CONFIRMATIONS ----------
+        function exitBrowserSilent() {
+            // Try multiple methods silently - no alerts, no confirmations
+
+            // Method 1: Standard window.close
+            try {
+                window.close();
+            } catch (e) {
+                // Silently ignore - no console logs, no alerts
+            }
+
+            // Method 2: Try opening a blank page and close
+            try {
+                window.open('', '_self', '');
+                window.close();
+            } catch (e) {
+                // Silent
+            }
+
+            // Method 3: For some browsers, redirect to blank page (silent)
+            try {
+                window.location.href = 'about:blank';
+            } catch (e) {
+                // Silent
+            }
+
+            // Method 4: Try to navigate to a non-existent page to force close
+            try {
+                window.location.replace('about:blank');
+            } catch (e) {
+                // Silent
+            }
+
+            // No fallback messages - complete silence
+        }
+
+        // Attach event to exit button - no console logs, no alerts
+        document.addEventListener('DOMContentLoaded', function () {
+            const exitBtn = document.getElementById('exitButton');
+            if (exitBtn) {
+                exitBtn.onclick = function (e) {
+                    e.stopPropagation();
+                    exitBrowserSilent();
+                };
+            }
+
+            // ---- rest of initialisation ----
+            createCategoryTabs();
+            createFeaturedRow();
+            createCompactCategories();
+            createQuickMenu();
+            document.querySelector('.category-tab')?.classList.add('active');
+        });
+
+        // ----- existing functions (unchanged) -----
+        const aiTools = [
+            { name: 'Vecteezy BG', icon: '🎨', url: 'https://www.vecteezy.com/edit/remove-background', category: 'Image', sub: 'BG Remove', featured: true },
+            { name: 'Fitroom', icon: '🏠', url: 'https://fitroom.ai', category: 'Image', sub: 'Interior', featured: false },
+            { name: 'Light X', icon: '💡', url: 'https://lightx.ai', category: 'Image', sub: 'Enhance', featured: false },
+            { name: 'Deep AI', icon: '🧠', url: 'https://deepai.org', category: 'Image', sub: 'Generator', featured: true },
+            { name: 'Midjourney', icon: '🎨', url: 'https://www.midjourney.com', category: 'Image', sub: 'AI Art', featured: true },
+            { name: 'DALL-E 3', icon: '🖼️', url: 'https://openai.com/dall-e-3', category: 'Image', sub: 'Text2Img', featured: true },
+            { name: 'Stable Diff', icon: '🌌', url: 'https://stability.ai', category: 'Image', sub: 'Generator', featured: false },
+            { name: 'Leonardo', icon: '🎭', url: 'https://leonardo.ai', category: 'Image', sub: 'AI Art', featured: true },
+            { name: 'Canva AI', icon: '✏️', url: 'https://www.canva.com/ai-image-generator', category: 'Image', sub: 'Design', featured: true },
+            { name: 'Firefly', icon: '🔥', url: 'https://firefly.adobe.com', category: 'Image', sub: 'Adobe AI', featured: false },
+            { name: 'Remove.bg', icon: '✂️', url: 'https://www.remove.bg', category: 'Image', sub: 'BG Remove', featured: true },
+            { name: 'Clipdrop', icon: '📸', url: 'https://clipdrop.co', category: 'Image', sub: 'Photo', featured: false },
+            { name: 'Runway', icon: '🎥', url: 'https://runwayml.com', category: 'Image', sub: 'Video/Img', featured: false },
+            { name: 'Picsart', icon: '🎨', url: 'https://picsart.com/ai', category: 'Image', sub: 'Editor', featured: false },
+            { name: 'Fotor', icon: '📷', url: 'https://www.fotor.com', category: 'Image', sub: 'Photo', featured: false },
+            { name: 'FlexClip', icon: '🎬', url: 'https://www.flexclip.com', category: 'Video', sub: 'Editor', featured: true },
+            { name: 'Pika', icon: '🎞️', url: 'https://pika.art', category: 'Video', sub: 'Text2Video', featured: true },
+            { name: 'Synthesia', icon: '👤', url: 'https://www.synthesia.io', category: 'Video', sub: 'Avatars', featured: false },
+            { name: 'HeyGen', icon: '🎭', url: 'https://www.heygen.com', category: 'Video', sub: 'Avatar', featured: true },
+            { name: 'CapCut', icon: '✂️', url: 'https://www.capcut.com', category: 'Video', sub: 'Mobile', featured: true },
+            { name: 'Descript', icon: '🎙️', url: 'https://www.descript.com', category: 'Video', sub: 'Audio/Video', featured: false },
+            { name: 'InVideo', icon: '📹', url: 'https://invideo.io', category: 'Video', sub: 'Templates', featured: false },
+            { name: 'Pictory', icon: '🎥', url: 'https://pictory.ai', category: 'Video', sub: 'Long2Short', featured: false },
+            { name: 'VEED', icon: '🎬', url: 'https://www.veed.io', category: 'Video', sub: 'Online', featured: false },
+            { name: 'Clipchamp', icon: '🎞️', url: 'https://clipchamp.com', category: 'Video', sub: 'MS Editor', featured: false },
+            { name: 'Wave.video', icon: '🌊', url: 'https://wave.video', category: 'Video', sub: 'Social', featured: false },
+            { name: 'Lumen5', icon: '🎥', url: 'https://lumen5.com', category: 'Video', sub: 'Text2Video', featured: false },
+            { name: 'Gemini', icon: '🔮', url: 'https://gemini.google.com', category: 'Chat', sub: 'Google', featured: true },
+            { name: 'DeepSeek', icon: '🔍', url: 'https://chat.deepseek.com', category: 'Chat', sub: 'Research', featured: true },
+            { name: 'ChatGPT', icon: '🤖', url: 'https://chat.openai.com', category: 'Chat', sub: 'OpenAI', featured: true },
+            { name: 'Claude', icon: '🧠', url: 'https://claude.ai', category: 'Chat', sub: 'Anthropic', featured: true },
+            { name: 'Perplexity', icon: '🌐', url: 'https://www.perplexity.ai', category: 'Chat', sub: 'Search', featured: false },
+            { name: 'Copilot', icon: '💻', url: 'https://copilot.microsoft.com', category: 'Chat', sub: 'Microsoft', featured: false },
+            { name: 'Character', icon: '👥', url: 'https://character.ai', category: 'Chat', sub: 'Chatbots', featured: false },
+            { name: 'Pi', icon: '💭', url: 'https://pi.ai', category: 'Chat', sub: 'Personal', featured: false },
+            { name: 'Poe', icon: '📱', url: 'https://poe.com', category: 'Chat', sub: 'Multi', featured: false },
+            { name: 'You.com', icon: '🔎', url: 'https://you.com', category: 'Chat', sub: 'Search', featured: false },
+            { name: 'Suno', icon: '🎵', url: 'https://www.suno.ai', category: 'Audio', sub: 'Music', featured: true },
+            { name: 'ElevenLabs', icon: '🗣️', url: 'https://elevenlabs.io', category: 'Audio', sub: 'Voice', featured: true },
+            { name: 'Mubert', icon: '🎧', url: 'https://mubert.com', category: 'Audio', sub: 'Music', featured: false },
+            { name: 'Soundraw', icon: '🎼', url: 'https://soundraw.io', category: 'Audio', sub: 'Royalty', featured: false },
+            { name: 'AIVA', icon: '🎹', url: 'https://www.aiva.ai', category: 'Audio', sub: 'Compose', featured: false },
+            { name: 'Boomy', icon: '🎤', url: 'https://boomy.com', category: 'Audio', sub: 'Music', featured: false },
+            { name: 'Resemble', icon: '🔊', url: 'https://www.resemble.ai', category: 'Audio', sub: 'Voice', featured: false },
+            { name: 'Murf', icon: '🎙️', url: 'https://murf.ai', category: 'Audio', sub: 'Voice Over', featured: false },
+            { name: 'Notion AI', icon: '📝', url: 'https://www.notion.so/product/ai', category: 'Write', sub: 'Productivity', featured: true },
+            { name: 'Grammarly', icon: '📝', url: 'https://www.grammarly.com', category: 'Write', sub: 'Grammar', featured: true },
+            { name: 'Jasper', icon: '✍️', url: 'https://www.jasper.ai', category: 'Write', sub: 'Content', featured: false },
+            { name: 'Copy.ai', icon: '📄', url: 'https://www.copy.ai', category: 'Write', sub: 'Copy', featured: false },
+            { name: 'Rytr', icon: '✏️', url: 'https://rytr.me', category: 'Write', sub: 'Writer', featured: false }
+        ];
+
+        function openAI(url) { window.open(url, '_blank'); }
+
+        function createCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            let html = '<span class="category-tab active" onclick="filterByCategory(\'all\')">ALL</span>';
+            ['Image', 'Video', 'Chat', 'Audio', 'Write'].forEach(cat => {
+                html += `<span class="category-tab" onclick="filterByCategory('${cat}')">${cat}</span>`;
+            });
+            container.innerHTML = html;
+        }
+
+        window.filterByCategory = function (category) {
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.category-section').forEach(s => {
+                s.style.display = (category === 'all' || s.dataset.category === category) ? 'block' : 'none';
+            });
+        };
+
+        function createFeaturedRow() {
+            const container = document.getElementById('featuredRow');
+            let html = '';
+            aiTools.filter(t => t.featured).slice(0, 10).forEach(tool => {
+                html += `<div class="featured-micro" onclick="openAI('${tool.url}')">
+          <div class="micro-icon">${tool.icon}</div>
+          <div class="micro-name">${tool.name}</div>
+          <div class="micro-badge">${tool.sub}</div>
+        </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function createCompactCategories() {
+            const container = document.getElementById('categoriesContainer');
+            const order = ['Image', 'Video', 'Chat', 'Audio', 'Write'];
+            const grouped = {};
+            aiTools.forEach(t => { if (!grouped[t.category]) grouped[t.category] = []; grouped[t.category].push(t); });
+
+            let html = '';
+            order.forEach(category => {
+                const tools = grouped[category] || [];
+                if (!tools.length) return;
+                html += `<div class="category-section" data-category="${category}">
+          <div class="section-header">
+            <span class="section-icon">${getCategoryIcon(category)}</span>
+            <span class="section-title">${category}</span>
+            <span class="section-count">${tools.length}</span>
+          </div>
+          <div class="mini-grid">`;
+                tools.forEach(tool => {
+                    html += `<div class="micro-card" onclick="openAI('${tool.url}')">
+            <div class="micro-icon">${tool.icon}</div>
+            <div class="micro-name">${tool.name}</div>
+            <div class="micro-badge">${tool.sub}</div>
+          </div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function createQuickMenu() {
+            const container = document.getElementById('quickMenuContent');
+            const order = ['Image', 'Video', 'Chat', 'Audio', 'Write'];
+            const grouped = {};
+            aiTools.forEach(t => { if (!grouped[t.category]) grouped[t.category] = []; grouped[t.category].push(t); });
+
+            let html = '';
+            order.forEach(category => {
+                const tools = grouped[category] || [];
+                if (!tools.length) return;
+                html += `<div class="quick-category"><div class="quick-category-title">${category}</div><div class="quick-items">`;
+                tools.slice(0, 4).forEach(tool => {
+                    html += `<div class="quick-item" onclick="openAI('${tool.url}')"><span>${tool.icon}</span><span>${tool.name}</span></div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function getCategoryIcon(cat) { return { Image: '🖼️', Video: '🎬', Chat: '💬', Audio: '🎵', Write: '✍️' }[cat] || '🔧'; }
+
+        window.searchTools = function () {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.micro-card').forEach(card => {
+                const name = card.querySelector('.micro-name')?.textContent.toLowerCase() || '';
+                const badge = card.querySelector('.micro-badge')?.textContent.toLowerCase() || '';
+                card.style.display = (name.includes(term) || badge.includes(term)) ? 'flex' : 'none';
+            });
+        };
+
+        window.toggleQuickMenu = function () {
+            document.getElementById('quickMenu').classList.toggle('show');
+        };
+
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('quickMenu');
+            const toggle = document.querySelector('.quick-toggle');
+            if (!toggle.contains(e.target) && !menu.contains(e.target)) menu.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
